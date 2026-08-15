@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mysteries Archaeologists Haven't Solved Yet</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Libre+Baskerville:wght@400;700&family=Montserrat:wght@400;500;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #eee4d2;
+            color: #3e2a1d;
+            font-family: "Montserrat", sans-serif;
+            line-height: 1.8;
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            width: 100%;
+            background: #3d281b;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(40, 25, 15, 0.25);
+        }
+
+        .logo {
+            color: #f5ead8;
+            font-family: "Cinzel", serif;
+            font-size: 20px;
+            letter-spacing: 3px;
+            font-weight: 600;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: #eadbc5;
+            text-decoration: none;
+            font-size: 13px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #ffffff;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 72vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 80px 10%;
+            background:
+                linear-gradient(rgba(54, 35, 22, 0.70), rgba(54, 35, 22, 0.70)),
+                linear-gradient(135deg, #8d6749, #d6c0a1);
+            color: #fffaf1;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 900px;
+        }
+
+        .eyebrow {
+            font-size: 12px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: #e7d3b5;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .hero h1 {
+            font-family: "Cinzel", serif;
+            font-size: clamp(42px, 7vw, 82px);
+            line-height: 1.1;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        .hero p {
+            max-width: 750px;
+            margin: auto;
+            font-family: "Libre Baskerville", serif;
+            font-size: 17px;
+            color: #f3e8d7;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 60px;
+            background: #d9c4a5;
+            margin: 45px auto 0;
+        }
+
+        /* INTRO */
+
+        .intro {
+            max-width: 950px;
+            margin: 90px auto;
+            padding: 0 30px;
+            text-align: center;
+        }
+
+        .section-label {
+            font-size: 11px;
+            letter-spacing: 4px;
+            color: #8b6040;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        .intro h2 {
+            font-family: "Cinzel", serif;
+            font-size: 38px;
+            color: #4a3020;
+            margin-bottom: 25px;
+        }
+
+        .intro p {
+            font-family: "Libre Baskerville", serif;
+            font-size: 16px;
+            color: #624b3a;
+        }
+
+        /* MYSTERY SECTIONS */
+
+        .mysteries {
+            max-width: 1150px;
+            margin: auto;
+            padding: 0 30px 100px;
+        }
+
+        .mystery-card {
+            background: #f8f1e5;
+            border: 1px solid #d5c1a4;
+            margin-bottom: 55px;
+            padding: 55px;
+            position: relative;
+            box-shadow: 0 12px 30px rgba(63, 40, 24, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .mystery-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 38px rgba(63, 40, 24, 0.13);
+        }
+
+        .mystery-number {
+            position: absolute;
+            top: 28px;
+            right: 35px;
+            font-family: "Cinzel", serif;
+            font-size: 14px;
+            letter-spacing: 2px;
+            color: #9b7756;
+        }
+
+        .mystery-tag {
+            display: inline-block;
+            border: 1px solid #b69572;
+            padding: 6px 13px;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #765337;
+            margin-bottom: 18px;
+        }
+
+        .mystery-card h2 {
+            font-family: "Cinzel", serif;
+            font-size: 32px;
+            color: #422b1d;
+            margin-bottom: 22px;
+        }
+
+        .mystery-card p {
+            font-family: "Libre Baskerville", serif;
+            font-size: 15px;
+            color: #604937;
+            margin-bottom: 18px;
+        }
+
+        .mystery-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* QUOTE / DIVIDER */
+
+        .divider {
+            width: 80px;
+            height: 2px;
+            background: #9a7452;
+            margin: 25px 0;
+        }
+
+        /* FINAL SECTION */
+
+        .ending {
+            background: #4a3020;
+            color: #f5ead8;
+            padding: 100px 25px;
+            text-align: center;
+        }
+
+        .ending .section-label {
+            color: #d9bea0;
+        }
+
+        .ending h2 {
+            font-family: "Cinzel", serif;
+            font-size: 42px;
+            margin-bottom: 30px;
+        }
+
+        .ending p {
+            max-width: 800px;
+            margin: auto;
+            font-family: "Libre Baskerville", serif;
+            font-size: 16px;
+            color: #e8d8c2;
+            line-height: 2;
+        }
+
+        .final-line {
+            width: 100px;
+            height: 1px;
+            background: #b99a78;
+            margin: 45px auto 0;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #302015;
+            color: #bfa990;
+            text-align: center;
+            padding: 28px 20px;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 750px) {
+
+            nav {
+                padding: 16px 5%;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul li a {
+                font-size: 10px;
+            }
+
+            .hero {
+                min-height: 65vh;
+                padding: 70px 25px;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .hero p {
+                font-size: 14px;
+            }
+
+            .intro {
+                margin: 65px auto;
+            }
+
+            .intro h2 {
+                font-size: 29px;
+            }
+
+            .mystery-card {
+                padding: 35px 25px;
+            }
+
+            .mystery-card h2 {
+                font-size: 26px;
+            }
+
+            .mystery-card p {
+                font-size: 14px;
+            }
+
+            .mystery-number {
+                top: 20px;
+                right: 20px;
+            }
+
+            .ending h2 {
+                font-size: 32px;
+            }
+
+            .ending p {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav>
+        <div class="logo">ARCHAEOLOGIA</div>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#mysteries">Mysteries</a></li>
+            <li><a href="#ending">The Past</a></li>
+        </ul>
+    </nav>
+
+
+    <!-- HERO -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <div class="eyebrow">
+                Archaeological Archives
+            </div>
+
+            <h1>
+                Mysteries Archaeologists Haven't Solved Yet
+            </h1>
+
+            <p>
+                The past has left behind countless clues. But some questions
+                still remain buried beneath the centuries.
+            </p>
+
+            <div class="scroll-line"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- INTRODUCTION -->
+
+    <section class="intro">
+
+        <div class="section-label">
+            The Unanswered Past
+        </div>
+
+        <h2>
+            Not Every Discovery Has an Answer
+        </h2>
+
+        <p>
+            Archaeology has helped us uncover remarkable information about
+            ancient civilizations, but many discoveries still leave important
+            questions unanswered. From mysterious writing systems and enormous
+            monuments to ancient machines and lost cities, these mysteries
+            remind us that our understanding of the past is still incomplete.
+            Archaeologists continue to study artifacts, buildings, inscriptions
+            and landscapes in search of answers.
+        </p>
+
+    </section>
+
+
+    <!-- MYSTERIES -->
+
+    <main class="mysteries" id="mysteries">
+
+
+        <!-- MYSTERY 01 -->
+
+        <article class="mystery-card">
+
+            <div class="mystery-number">
+                01
+            </div>
+
+            <div class="mystery-tag">
+                Ancient Writing
+            </div>
+
+            <h2>
+                The Indus Valley Script
+            </h2>
+
+            <div class="divider"></div>
+
+            <p>
+                One of the most fascinating mysteries is the
+                <strong>Indus Valley Script</strong>, found on seals,
+                pottery and other objects from the Indus Valley Civilization.
+                Thousands of examples have been discovered, but the writing
+                has not yet been conclusively deciphered.
+            </p>
+
+            <p>
+                The inscriptions are usually very short, and researchers have
+                not found a bilingual inscription that could provide a clear
+                comparison with a known language. If the script is successfully
+                deciphered one day, it could reveal much more about the people,
+                society and beliefs of the Indus Valley Civilization.
+            </p>
+
+        </article>
+
+
+        <!-- MYSTERY 02 -->
+
+        <article class="mystery-card">
+
+            <div class="mystery-number">
+                02
+            </div>
+
+            <div class="mystery-tag">
+                Desert Archaeology
+            </div>
+
+            <h2>
+                The Nazca Lines
+            </h2>
+
+            <div class="divider"></div>
+
+            <p>
+                Another famous mystery is the <strong>Nazca Lines</strong>
+                of Peru. These enormous drawings were created by removing
+                the darker surface of the desert to reveal lighter soil
+                underneath.
+            </p>
+
+            <p>
+                They include animals, plants, geometric shapes and long
+                straight lines. Archaeologists believe that many of the
+                designs were connected to rituals, religion or the landscape,
+                but their exact purposes are still debated.
+            </p>
+
+            <p>
+                Their enormous size makes them especially fascinating because
+                the people who created them could not see the complete designs
+                from ground level.
+            </p>
+
+        </article>
+
+
+        <!-- MYSTERY 03 -->
+
+        <article class="mystery-card">
+
+            <div class="mystery-number">
+                03
+            </div>
+
+            <div class="mystery-tag">
+                Ancient Technology
+            </div>
+
+            <h2>
+                The Antikythera Mechanism
+            </h2>
+
+            <div class="divider"></div>
+
+            <p>
+                The <strong>Antikythera Mechanism</strong> is another
+                extraordinary archaeological discovery. Found in an ancient
+                shipwreck near Greece, this complicated device contains a
+                system of gears that could model astronomical cycles and
+                predict events such as eclipses.
+            </p>
+
+            <p>
+                Researchers have learned a great deal about how it worked,
+                but questions remain about who designed it, how widespread
+                similar technology was and why such advanced mechanical
+                knowledge appears so unusual for its time.
+            </p>
+
+        </article>
+
+
+        <!-- MYSTERY 04 -->
+
+        <article class="mystery-card">
+
+            <div class="mystery-number">
+                04
+            </div>
+
+            <div class="mystery-tag">
+                Monumental Archaeology
+            </div>
+
+            <h2>
+                Stonehenge
+            </h2>
+
+            <div class="divider"></div>
+
+            <p>
+                <strong>Stonehenge</strong> in England was constructed and
+                modified over many centuries, beginning around 3000 BCE.
+                Archaeological evidence suggests that the surrounding area
+                was used for ceremonies, burials and other activities,
+                while the monument itself has important astronomical
+                alignments.
+            </p>
+
+            <p>
+                However, archaeologists still debate exactly what Stonehenge
+                meant to the people who built it.
+            </p>
+
+        </article>
+
+
+        <!-- MYSTERY 05 -->
+
+        <article class="mystery-card">
+
+            <div class="mystery-number">
+                05
+            </div>
+
+            <div class="mystery-tag">
+                Lost Tombs
+            </div>
+
+            <h2>
+                The Tomb of Alexander the Great
+            </h2>
+
+            <div class="divider"></div>
+
+            <p>
+                Some mysteries involve people rather than objects.
+                <strong>Alexander the Great</strong> died in 323 BCE and
+                was eventually buried in Egypt, where ancient sources describe
+                a magnificent tomb in Alexandria.
+            </p>
+
+            <p>
+                Despite centuries of interest and numerous searches, the
+                exact location of his tomb has never been conclusively
+                identified. Finding it would be an extraordinary
+                archaeological discovery.
+            </p>
+
+        </article>
+
+    </main>
+
+
+    <!-- FINAL SECTION -->
+
+    <section class="ending" id="ending">
+
+        <div class="section-label">
+            The Search Continues
+        </div>
+
+        <h2>
+            The Past Is Still Speaking
+        </h2>
+
+        <p>
+            Perhaps the most important thing about these mysteries is that
+            archaeology does not rely on imagination alone. Archaeologists
+            examine physical evidence, study ancient environments, compare
+            historical sources and use scientific dating methods to develop
+            explanations. Some mysteries become clearer as new discoveries
+            are made, while others remain unanswered for centuries.
+        </p>
+
+        <br>
+
+        <p>
+            The past is like a giant puzzle with many missing pieces. Every
+            excavation can uncover another clue, and sometimes a tiny artifact
+            can completely change what we thought we knew.
+            <strong>There are still countless stories buried beneath the
+            ground — and perhaps the next discovery is waiting to be found.</strong>
+        </p>
+
+        <div class="final-line"></div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        Archaeologia · Exploring the Unanswered Past
+    </footer>
+
+</body>
+</html>
